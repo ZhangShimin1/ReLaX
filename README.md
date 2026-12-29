@@ -68,6 +68,8 @@ We then incorporate DSD into the policy optimization objective, encouraging the 
 
 - **Adaptive KL regularization**: an upper bound is imposed on DSD; when this limit is exceeded, further encouragement of DSD is suspended, and KL regularization is applied to the token-level outputs as an elastic constraint to stabilize training.
 
+The core implementation of our method is built upon [ResKoopNet](https://github.com/TalkingDoll/ResKoopNet), while the training framework is based on the `v0.5.x` branch of [verl](https://github.com/verl-project/verl/tree/v0.5.x).
+
 
 ## Experimental Results
 To demonstrate the effectiveness of ReLaX, we evaluate our method using both large language models (LLMs) and vision–language models (VLMs). The figure below presents the relationship between policy performance and entropy throughout RLVR training. Across both 3B and 7B parameter models, GRPO (with dynamic sampling) tends to suffer from premature convergence as entropy collapses to near zero, causing reward improvements to stagnate. In contrast, ReLaX overcomes this bottleneck—achieving consistently higher rewards while maintaining greater entropy, which indicates sustained and principled exploration during training.
